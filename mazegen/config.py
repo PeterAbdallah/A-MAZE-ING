@@ -21,33 +21,33 @@ def check_constraints(dictionary: dict[str, Any]) -> None:
         if key == "WIDTH":
 
             if value < 7:
-                raise ValueError("Width must be greater\n"
-                                 "than 7 for the logo to fit")
+                raise ValueError("Width must be greater \
+than 7 for the logo to fit")
         if key == "HEIGHT":
 
             if value < 5:
-                raise ValueError("Height must be greater\n"
-                                 "than 5 for the logo to fit")
+                raise ValueError("Height must be greater \
+than 5 for the logo to fit")
 
         elif key in ("ENTRY", "EXIT"):
 
             s_x = (dictionary["HEIGHT"] - 5) // 2
             s_y = (dictionary["WIDTH"] - 7) // 2
             logo_coord: list[tuple[int, int]] = [
-                (s_x, s_y), (s_x - 1, s_y), (s_x - 2, s_y),
-                (s_x - 2, s_y + 1), (s_x - 2, s_y + 2), (s_x - 3, s_y + 2),
-                (s_x - 4, s_y + 2), (s_x, s_y + 4), (s_x, s_y + 5),
+                (s_x, s_y), (s_x + 1, s_y), (s_x + 2, s_y),
+                (s_x + 2, s_y + 1), (s_x + 2, s_y + 2), (s_x + 3, s_y + 2),
+                (s_x + 4, s_y + 2), (s_x, s_y + 4), (s_x, s_y + 5),
                 (s_x, s_y + 6),
-                (s_x - 1, s_y + 6), (s_x - 2, s_y + 6), (s_x - 2, s_y + 5),
-                (s_x - 2, s_y + 4), (s_x - 3, s_y + 4), (s_x - 4, s_y + 4),
-                (s_x - 4, s_y + 5), (s_x - 4, s_y + 6)
+                (s_x + 1, s_y + 6), (s_x + 2, s_y + 6), (s_x + 2, s_y + 5),
+                (s_x + 2, s_y + 4), (s_x + 3, s_y + 4), (s_x + 4, s_y + 4),
+                (s_x + 4, s_y + 5), (s_x + 4, s_y + 6)
             ]
 
             x, y = value
 
             if dictionary["ENTRY"] == dictionary["EXIT"]:
-                raise ValueError("Entry and Exit's coordinates\n"
-                                 "must be different.")
+                raise ValueError("Entry and Exit's coordinates \
+must be different.")
 
             if (
                 0 > x or x >= dictionary["HEIGHT"]
@@ -56,8 +56,8 @@ def check_constraints(dictionary: dict[str, Any]) -> None:
                 raise ValueError("Out of bounds!")
 
             if (x, y) in logo_coord:
-                raise ValueError("Entry/Exit coordinates cannot\n"
-                                 "be inside the 42 logo.")
+                raise ValueError("Entry/Exit coordinates cannot \
+be inside the 42 logo.")
 
 
 def casting_value(key: str, value: str) -> Any:
